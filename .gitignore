@@ -1,0 +1,7 @@
+config.json
+monitors.json
+discord.json
+enemy-list.json
+.enemy-eye-update.json
+*.log
+
