@@ -28,7 +28,7 @@ Pliki `config.json`, `monitors.json`, `discord.json` i `enemy-list.json` są lok
 - Lista gildii i nicków w oddzielnych plikach JSON.
 - Prywatne `Status` zwraca stan działania i wykryte postacie na skonfigurowanych miejscach.
 - Prywatne `Search "Player name"` uruchamia Exiva dla zalogowanych postaci i zwraca odpowiedzi serwera. Dostęp do poleceń kontroluje `statusGuilds`.
-- Lokalna beta: komendy prywatne są przyjmowane wyłącznie na postaci `Purage Power`. Uprawniony członek `statusGuilds` może użyć `add friend Nick`, `add enemy Nick`, `remove friend Nick` lub `remove enemy Nick`. Zmiany zapisują się w `enemy-list.json`; nick ally jest wykluczany z alertów enemy. Pozostałe postacie nie odpowiadają na te komendy.
+- Lokalna beta: komendy prywatne są przyjmowane wyłącznie na postaci `Purage Power`. Uprawniony członek `statusGuilds` może użyć `add friend Nick`, `add enemy Nick`, `remove friend Nick` lub `remove enemy Nick`. Zmiany zapisują się w `enemy-list.json` i są natychmiast wczytywane; nick ally jest wykluczany z alertów enemy. Pozostałe postacie nie odpowiadają na te komendy.
 - Lokalna beta wykrywa też komunikaty Default w formie `Enemy [level] says: exiva Ally`. Jeśli nadawca jest na liście enemy, a cel należy do listy ally lub gildii ally, Purage Power wysyła temu ally prywatne ostrzeżenie. Dla tej samej pary enemy/ally obowiązuje 5-minutowy cooldown.
 - Uprawniony członek `statusGuilds` może napisać prywatnie `Alarm <lokalizacja>`. Alarm działa godzinę, potwierdza ustawienie i wysyła prywatne `Watch Out!` po wykryciu członka enemy guild w tym miejscu. `Alarm Off` wyłącza alarmy tego nadawcy.
 - Opcjonalny sygnał ruchu co najmniej co 5 minut można włączyć w `config.json`.
