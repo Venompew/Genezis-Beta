@@ -1,0 +1,24 @@
+{
+  "sources": [
+    "https://minibia.com/guild.html?name=Molotov&world=main",
+    "https://minibia.com/guild.html?name=Resistencia%20latina&world=main",
+    "https://minibia.com/guild.html?name=The%20Purge&world=main",
+    "https://minibia.com/guild.html?name=Project%20War&world=main"
+  ],
+  "capturedAt": "2026-12-13",
+  "enemyGuilds": {
+    "Molotov": [
+      "Obitomlb", "Eikon", "Garra Charrua", "Papa Mario Stylee", "Yoshixz", "Aguas Mijo", "Aliester Crowley", "Aluminox", "Annatar Sauron", "Aquilles", "Aragorn Ii", "Bellmac", "Burrita Dechicha", "Cazador Estelar", "Conah", "Credix Prock", "Crulexkill", "De Castefita Loko", "Dfumanchu", "Dubiusz Knight", "Efei", "Garra Charrua One", "Gela Sylan", "Gorkys", "Gou", "Grendal", "Holick", "Jaguen", "Jather", "Jokehr", "Kamakuk", "Kronospal", "Kushman", "Lavandina", "Life Hunter", "Lord Dante", "Lord Francisquinho", "Lostly", "Maboc", "Maxasp", "Minga", "Mokuinu", "Nachirro", "Nibapeko", "Orlixx", "Papirey", "Pasito Tuntun", "Pepitoxz", "Reotlan", "Rjarenas", "Roronoaa Zoro", "Show Time", "Sir Cafetero", "Slave Of Grav", "Sombras", "Teh Realist", "The Wulic", "Tixoth", "Tony Kaponi", "Walberto", "Yazhalaush Smith", "Zona Olfason"
+    ],
+    "Resistencia latina": [
+      "Gasper Chs", "Cruuzs", "Sir Kijoszi", "Aalone", "Ajsl", "Alancatore", "Barba Branca", "Bbelix", "Boddy", "Canelo Alvarez", "Chapeleiro Raiz", "Darius De Noxus", "Dark Ninja", "Davia Keno", "Diladeuz", "Don Ginava", "Dr House", "Draack", "Emiho", "Escrovelion", "Eucary", "Exotic Coco", "Gioohawkchile", "Grinch", "Hipocrita", "Iinukeii", "Jelp", "Jeova", "Jgk Killer", "Juliuz Inox", "Khiller Bee", "Kijoszi", "King Monk", "Leyendarix", "Lord Bankay", "Macolin Reload", "Marcin Vp", "Minibiax Shadowbolt", "Mister Keiller", "Mr Kijoszi", "Nkkox", "Nonstop", "Nox Phyro", "Pablo Escobars", "Paladin Cansado", "Pentagon Jrs", "Rata Rabiosa", "Razgahel", "Rowena Raven", "Sante", "Sktealavrga", "Superuh", "The Madmann", "Thickmeat", "Toallin", "Tracamaka", "Tukamothon", "Xxnukexx", "Zikario", "Zombi"
+    ],
+    "The Purge": [
+      "Uzur", "Ding Dong", "Mielski", "Mot", "Alindurrr", "Ambellyn", "Ancient Kaitsu", "Arka Gdynia", "Black Salami", "Brett", "Czemunie", "Dupodajny Marynarz", "Eternalzs", "Ettan", "Fatal", "Fruddish", "Hoglunda", "Huyoza", "Jaeger Maister", "Jerys", "Koraurel", "Krzysztof Kononowicz", "Nerus", "No Mercy", "Otama", "Sanik", "Seat Leon", "Smak Jointa", "Sohype Sodope", "Stop Imigration", "Szaker", "Van Helson", "Veltriz", "Vertinadx", "Xavon", "Xeruk", "Xyzal", "Zihihthihthithihti", "Zjarany Driver"
+    ],
+    "Project War": [
+      "Ricky", "Acid", "Phaver", "Realize Legenden", "Silvershade", "Adana Acid", "Akanis", "Bula Mastah", "Butcher", "Deadlyek", "Deonde", "Fatalhit", "Jes Jak Jes", "Mielsonek", "None Pvp Player", "Not Torgo", "Noyz", "Opus", "Rob Roy", "Savuten", "Sebles", "Seledoz", "Tjackballe", "Tomasz", "Wuuden Swurd", "Zunri"
+    ]
+  }
+}
+
