@@ -416,8 +416,7 @@ async function postDiscord(config, playerName, guildName = "", watcherName = "")
     fields: [
       { name: "Player", value: playerName, inline: true },
       { name: "Guild", value: guild, inline: true },
-      { name: "Location", value: location, inline: true },
-      { name: "Tracker", value: watcherName || "Enemy Eye", inline: true }
+      { name: "Location", value: location, inline: true }
     ],
     footer: { text: "Minibia Enemy Eye" },
     timestamp: new Date().toISOString()
@@ -1175,8 +1174,7 @@ async function run() {
             const entries=[...locationSightings.values()];
             const names=entries.map((item)=>item.enemyName).slice(0,25).join("\n").slice(0,1000)||"Enemy guild members detected";
             const guilds=[...new Set(entries.map((item)=>item.guildName).filter(Boolean))].join(", ").slice(0,1000)||"Enemy guilds";
-            const trackers=[...new Set(entries.map((item)=>item.playerName).filter(Boolean))].join(", ").slice(0,1000)||"Enemy Eye";
-            const embed={title:`🚨 Massive enemy movement at ${locationLabel}!`,description:`${count} enemy guild members detected within ${config.massEnemyAlertWindowSeconds} seconds.`,color:0xf1c40f,fields:[{name:"Location",value:locationLabel,inline:true},{name:"Guilds",value:guilds,inline:true},{name:"Players detected",value:names,inline:false},{name:"Trackers",value:trackers,inline:false}],footer:{text:"Minibia Enemy Eye"},timestamp:new Date().toISOString()};
+            const embed={title:`🚨 Massive enemy movement at ${locationLabel}!`,description:`${count} enemy guild members detected within ${config.massEnemyAlertWindowSeconds} seconds.`,color:0xf1c40f,fields:[{name:"Location",value:locationLabel,inline:true},{name:"Guilds",value:guilds,inline:true},{name:"Players detected",value:names,inline:false}],footer:{text:"Minibia Enemy Eye"},timestamp:new Date().toISOString()};
             await postDiscordContent(config, "@everyone", true, embed);
             lastMassAlertAt.set(locationKey, now);
             locationSightings.clear();
