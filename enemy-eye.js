@@ -896,7 +896,7 @@ async function run() {
   console.log("Local settings files are config.json, monitors.json, discord.json, and enemy-list.json.");
   await ensureChrome(config);
 
-  console.log("Enemy Eye build: 2026-12-15-discord-embed-alerts-beta-v1");
+  console.log("Enemy Eye build: 2026-12-15-live-list-reload-beta-v1");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
@@ -1012,6 +1012,11 @@ async function run() {
           if(!listCommand.name){try{await sendPrivateReply(snapshot.targetId,incoming.name,"Use: add friend Nick, add enemy Nick, remove friend Nick, or remove enemy Nick.");}catch(error){console.error("["+formatTime()+"] List command reply to "+incoming.name+" failed: "+error.message);}continue;}
           const changed=updatePlayerList(listCommand.list,listCommand.action,listCommand.name);
           const listLabel=listCommand.list==="enemy"?"enemy":"ally";
+          if(changed){
+            config=readConfig();
+            watchedMtimes=watchedConfigFiles().map((filePath)=>fs.statSync(filePath).mtimeMs);
+            console.log("["+formatTime()+"] Reloaded config immediately after updating the "+listLabel+" list.");
+          }
           const response=changed?(listCommand.action==="add"?"Added "+listCommand.name+" to the "+listLabel+" list.":"Removed "+listCommand.name+" from the "+listLabel+" list."):(listCommand.action==="add"?listCommand.name+" is already on the "+listLabel+" list.":listCommand.name+" was not on the "+listLabel+" list.");
           console.log("["+formatTime()+"] "+(changed?"Updated":"Unchanged")+" "+listLabel+" list by request from "+incoming.name+": "+listCommand.name+".");
           try{await sendPrivateReply(snapshot.targetId,incoming.name,response);}catch(error){console.error("["+formatTime()+"] List command reply to "+incoming.name+" failed: "+error.message);}continue;
