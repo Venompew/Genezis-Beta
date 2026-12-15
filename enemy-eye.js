@@ -176,7 +176,8 @@ const EXTRACT_SNAPSHOT = `(() => {
   if(!client.world)return{state:"waiting",playerName:"",players:[],privateMessages,privateMessageHookState:hookState,privateMessageHookDiagnostic:hookDiagnostic,diagnostic:"client found; world not initialized"};
   if(!client.player)return{state:"waiting",playerName:"",players:[],privateMessages,privateMessageHookState:hookState,privateMessageHookDiagnostic:hookDiagnostic,diagnostic:"world found; player not initialized"};
   const playerType=constants&&constants.TYPES&&Number.isFinite(constants.TYPES.PLAYER)?constants.TYPES.PLAYER:0,selfId=client.player.id,players=[],creatures=client.world.activeCreatures||{};
-  for(const creature of Object.values(creatures)){if(!creature||creature.type!==playerType)continue;if(selfId!==undefined&&String(creature.id)===String(selfId))continue;if(typeof creature.name==="string"&&creature.name.trim())players.push(creature.name.trim());}
+  const vocations={1:"Knight",2:"Paladin",3:"Sorcerer",4:"Druid",5:"Elite Knight",6:"Royal Paladin",7:"Master Sorcerer",8:"Elder Druid"};
+  for(const creature of Object.values(creatures)){if(!creature||creature.type!==playerType)continue;if(selfId!==undefined&&String(creature.id)===String(selfId))continue;if(typeof creature.name==="string"&&creature.name.trim()){const vocationId=Number(creature.vocation);players.push({name:creature.name.trim(),level:Number.isFinite(Number(creature.level))&&Number(creature.level)>0?Number(creature.level):null,vocation:vocations[vocationId]||""});}}
   const playerState=client.player.state||{},mana=Number(playerState.mana),maxMana=Number(playerState.maxMana);
   return{state:"ready",playerName:String(client.player.name||""),mana:Number.isFinite(mana)?mana:null,maxMana:Number.isFinite(maxMana)?maxMana:null,players:[...new Set(players)],privateMessages,serverMessages,privateMessageHookState:hookState,privateMessageHookDiagnostic:hookDiagnostic,consoleChannelFound:!!globalThis.__enemyEyeConsoleChannelFound};
 })()`
@@ -406,10 +407,11 @@ async function postDiscordContent(config, content, allowEveryone = false, embed 
   if (!response.ok) throw new Error(`Discord returned HTTP ${response.status}.`);
 }
 
-async function postDiscord(config, playerName, guildName = "", watcherName = "") {
+async function postDiscord(config, playerName, guildName = "", watcherName = "", playerLevel = null, playerVocation = "") {
   const location = config.locationLabel || "Unknown location";
   const guild = guildName || "Individual enemy";
-  const content = `👁 **${playerName}** (${guild}) spotted near **${location}**.`;
+  const profile = [playerLevel ? `Level ${playerLevel}` : "", playerVocation].filter(Boolean).join(" · ");
+  const content = `👁 **${playerName}**${profile ? ` (${profile})` : ""} (${guild}) spotted near **${location}**.`;
   const embed = {
     title: `👁 Enemy spotted: ${playerName}`,
     description: `${playerName} was spotted near ${location}.`,
@@ -417,7 +419,9 @@ async function postDiscord(config, playerName, guildName = "", watcherName = "")
     fields: [
       { name: "Player", value: playerName, inline: true },
       { name: "Guild", value: guild, inline: true },
-      { name: "Location", value: location, inline: true }
+      { name: "Location", value: location, inline: true },
+      ...(playerLevel ? [{ name: "Level", value: String(playerLevel), inline: true }] : []),
+      ...(playerVocation ? [{ name: "Vocation", value: playerVocation, inline: true }] : [])
     ],
     footer: { text: "Minibia Enemy Eye" },
     timestamp: new Date().toISOString()
@@ -1104,7 +1108,8 @@ async function run() {
       const legacyMonitor = { playerName: config.playerName, locationLabel: config.locationLabel };
       for (const snapshot of selected) {
         const monitor = config.monitors.find((candidate) => normalize(candidate.playerName) === normalize(snapshot.playerName)) || legacyMonitor;
-        for (const name of snapshot.players || []) {
+        for (const player of snapshot.players || []) {
+          const name = typeof player === "string" ? player : player?.name;
           const enemyKey = normalize(name);
           if (!enemyKey) continue;
           observedNames.add(enemyKey);
@@ -1114,6 +1119,8 @@ async function run() {
           if (!currentAlerts.has(sightingKey)) {
             currentAlerts.set(sightingKey, {
               enemyName: name,
+              enemyLevel: typeof player === "object" ? player.level : null,
+              enemyVocation: typeof player === "object" ? player.vocation || "" : "",
               guildName: guildLookup.get(enemyKey) || "",
               playerName: snapshot.playerName,
               locationLabel: monitor.locationLabel || config.locationLabel
@@ -1162,7 +1169,7 @@ async function run() {
           record.lastAttemptAt = now;
           if (validWebhook(config.discordWebhookUrl)) {
             try {
-              await postDiscord({ ...config, locationLabel: sighting.locationLabel }, sighting.enemyName, sighting.guildName, sighting.playerName);
+              await postDiscord({ ...config, locationLabel: sighting.locationLabel }, sighting.enemyName, sighting.guildName, sighting.playerName, sighting.enemyLevel, sighting.enemyVocation);
               record.alerted = true;
               console.log(`[${formatTime()}] ALERT for ${sighting.playerName}: Player ${sighting.enemyName} is near ${sighting.locationLabel}`);
             } catch (error) {
