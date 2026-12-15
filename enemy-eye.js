@@ -49,10 +49,11 @@ const PRESENCE_TTL_MS = 15000;
 
 const EXTRACT_SNAPSHOT = `(() => {
   let client; let constants;
+  try { if (typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (typeof CONST !== "undefined") constants = CONST; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   constants = constants || globalThis.CONST;
   // Minibia obfuscates its global client name between builds (the supplied
   // HAR shows HdgOflWLmsR instead of the older TOWGeaQbX).
@@ -62,7 +63,7 @@ const EXTRACT_SNAPSHOT = `(() => {
         let candidate;
         try { candidate = globalThis[key]; } catch (_) { continue; }
         if (candidate && typeof candidate === "object" && candidate.player &&
-            candidate.world && candidate.world.activeCreatures) {
+            candidate.world) {
           client = candidate;
           break;
         }
@@ -771,15 +772,16 @@ async function getSnapshot(target) {
 
 const GAME_CLIENT_JS = `(() => {
   let client;
+  try { if (typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   if (!client) {
     try {
       for (const key of Object.getOwnPropertyNames(globalThis)) {
         let candidate;
         try { candidate = globalThis[key]; } catch (_) { continue; }
-        if (candidate && typeof candidate === "object" && candidate.player && candidate.world && candidate.world.activeCreatures) {
+        if (candidate && typeof candidate === "object" && candidate.player && candidate.world) {
           client = candidate;
           break;
         }
