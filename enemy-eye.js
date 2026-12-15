@@ -862,7 +862,17 @@ async function castExiva(targetId,targetName,playerName){const connection=connec
 function isExivaResult(message,targetName){const text=normalize(message),target=normalize(targetName);return (target&&text.includes(target))||/\b(to the (north|south|east|west)|nearby|far away|on this floor|on a different floor|cannot see|can't see|not online|not found|no permission|not allowed)\b/i.test(String(message||""));}
 function exivaDistanceRank(message){const text=String(message||"").toLowerCase();if(/standing next to you|\b(above|below) you\b/.test(text))return 0;if(/\bvery far\b/.test(text))return 3;if(/\bfar\b/.test(text))return 2;if(/\bto the (north|south|east|west|north-east|north-west|south-east|south-west)\b|\bon a (higher|lower) level to the\b/.test(text))return 1;return 99;}
 function searchReplyParts(job){const lines=job.results.map(result=>job.targetName+" — "+result.playerName+": "+(result.message||result.error||"no Exiva result received (possibly unavailable or permission restricted)"));if(!lines.length)lines.push(job.targetName+": no logged characters available");const parts=[];let current="";for(const line of lines){const next=current?current+" | "+line:line;if(next.length>175&&current){parts.push(current);current=line;}else current=next;}if(current)parts.push(current);return parts;}
-function statusMessages(config,snapshots){const online=new Map(snapshots.filter(s=>s.state==="ready"&&s.playerName).map(s=>[normalize(s.playerName),s.playerName]));const lines=["Enemy Eye status: monitor running","Discord: "+(validWebhook(config.discordWebhookUrl)?"OK":"not configured")];for(const monitor of config.monitors){if(!monitor.playerName){lines.push(monitor.locationLabel+": no character assigned");continue;}const present=online.get(normalize(monitor.playerName));lines.push(monitor.locationLabel+": "+(present?present+" online":monitor.playerName+" not detected"));}if(!config.monitors.length)lines.push("No monitoring locations configured.");const result=[];let current="";for(const line of lines){const next=current?current+" | "+line:line;if(next.length>180&&current){result.push(current);current=line;}else current=next;}if(current)result.push(current);return result;}
+function statusMessages(config,snapshots){
+  const online=new Map(snapshots.filter(s=>s.state==="ready"&&s.playerName).map(s=>[normalize(s.playerName),s.playerName]));
+  const lines=["Enemy Eye: Online | Discord: "+(validWebhook(config.discordWebhookUrl)?"OK":"not configured")];
+  for(const monitor of config.monitors){
+    const location=String(monitor.locationLabel||"Location");
+    const present=Boolean(monitor.playerName&&online.has(normalize(monitor.playerName)));
+    lines.push(location+": "+(present?"Online":"Offline"));
+  }
+  if(!config.monitors.length)lines.push("No monitoring locations configured.");
+  return lines;
+}
 
 function isMinibiaTarget(target) {
   if (!target || target.type !== "page" || !target.webSocketDebuggerUrl) return false;
