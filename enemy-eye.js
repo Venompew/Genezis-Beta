@@ -50,7 +50,7 @@ const PRESENCE_TTL_MS = 15000;
 const EXTRACT_SNAPSHOT = `(() => {
   let client; let constants;
   try { if (typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
-  try { if (typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
+  try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (typeof CONST !== "undefined") constants = CONST; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
   client = client || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
@@ -773,7 +773,7 @@ async function getSnapshot(target) {
 const GAME_CLIENT_JS = `(() => {
   let client;
   try { if (typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
-  try { if (typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
+  try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
   client = client || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   if (!client) {
