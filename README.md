@@ -13,7 +13,7 @@ Przy każdym starcie program sprawdza gałąź `main` tego publicznego repozytor
 
 ## Pliki ustawień
 
-- `config.json` — ustawienia działania i Chrome, takie jak ścieżka do Chrome, port CDP, profil, tryb Low-RAM, interwał anty connection loss oraz obsługa many. `manaF3Enabled` włącza F3 poniżej `manaF3Threshold`; `manaF3CooldownSeconds` ustawia odstęp ponownego użycia. Utworzone z `config.example.json`.
+- `config.json` — ustawienia działania i Chrome, takie jak ścieżka do Chrome, port CDP, profil, tryb Low-RAM, interwał anty connection loss oraz obsługa many. `manaF3Enabled` włącza F3 poniżej `manaF3Threshold`; `manaF3CooldownSeconds` ustawia odstęp ponownego użycia. Utworzone z `config.example.json`. Ustawienie `startupGameTabs` określa liczbę kart gry otwieranych przy starcie (domyślnie 12, maksymalnie 20).
 - `monitors.json` — przypisania postaci do lokalizacji. Każdy wpis ma `playerName` i `locationLabel`. Szablon `monitors.example.json` zawiera dostępne miejsca z pustymi nickami.
 - `discord.json` — webhook Discorda w polu `webhookUrl`. Traktuj ten plik jak hasło.
 - `enemy-list.json` — własne nicki i gildie enemy oraz `statusGuilds`, czyli gildie uprawnione do poleceń prywatnych. Członkowie `statusGuilds` są pomijani w alertach. Dodatkowe sojusznicze gildie wpisz w `allyGuilds`; alerty obejmują pozostałe gildie i nicki z `enemyNames`.
@@ -23,6 +23,7 @@ Pliki `config.json`, `monitors.json`, `discord.json` i `enemy-list.json` są lok
 
 ## Funkcje
 
+- Przy starcie program uzupełnia karty Minibii do liczby `startupGameTabs` (domyślnie 12); logowanie postaci w kartach nadal odbywa się ręcznie.
 - Monitorowanie wielu kart i postaci Chrome przez dane klienta gry.
 - Alerty enemy z nazwą postaci monitorującej i przypisaną lokalizacją.
 - Lista gildii i nicków w oddzielnych plikach JSON.
