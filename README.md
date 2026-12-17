@@ -24,6 +24,7 @@ Pliki `config.json`, `monitors.json`, `discord.json` i `enemy-list.json` są lok
 ## Funkcje
 
 - Przy starcie program uzupełnia karty Minibii do liczby `startupGameTabs` (domyślnie 12); logowanie postaci w kartach nadal odbywa się ręcznie.
+- Przy wykrywaniu klienta program odczytuje jego zmienną z aktualnego skryptu startowego Minibii, więc zmiana nazwy po aktualizacji gry nie wymaga ręcznego sprawdzania HAR.
 - Monitorowanie wielu kart i postaci Chrome przez dane klienta gry.
 - Alerty enemy z nazwą postaci monitorującej i przypisaną lokalizacją.
 - Lista gildii i nicków w oddzielnych plikach JSON.
