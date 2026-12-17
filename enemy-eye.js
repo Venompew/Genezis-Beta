@@ -49,14 +49,15 @@ const PRESENCE_TTL_MS = 15000;
 
 const EXTRACT_SNAPSHOT = `(() => {
   let client; let constants;
-  try { if (typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
+  try { if (typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
+  try { if (!client && typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (typeof CONST !== "undefined") constants = CONST; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   constants = constants || globalThis.CONST;
-  // Minibia obfuscates its global client name between builds (the supplied
-  // HAR shows HdgOflWLmsR instead of the older TOWGeaQbX).
+  // Minibia obfuscates its client global name between builds. JSUSspbkP is
+  // assigned by the current game boot script; the others cover older builds.
   if (!client) {
     try {
       for (const key of Object.getOwnPropertyNames(globalThis)) {
@@ -776,10 +777,11 @@ async function getSnapshot(target) {
 
 const GAME_CLIENT_JS = `(() => {
   let client;
-  try { if (typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
+  try { if (typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
+  try { if (!client && typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   if (!client) {
     try {
       for (const key of Object.getOwnPropertyNames(globalThis)) {
@@ -912,7 +914,7 @@ async function run() {
   console.log("Local settings files are config.json, monitors.json, discord.json, and enemy-list.json.");
   await ensureChrome(config);
 
-  console.log("Enemy Eye build: 2026-12-15-live-list-reload-beta-v1");
+  console.log("Enemy Eye build: 2026-12-17-client-global-v2");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
