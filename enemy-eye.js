@@ -47,17 +47,41 @@ const UPDATE_FILES = [
 const SCAN_INTERVAL_MS = 1500;
 const PRESENCE_TTL_MS = 15000;
 
-const EXTRACT_SNAPSHOT = `(() => {
+const EXTRACT_SNAPSHOT = `(async () => {
   let client; let constants;
-  try { if (typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
+  try { if (typeof kdTVlpGms !== "undefined") client = kdTVlpGms; } catch (_) {}
+  try { if (!client && typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
   try { if (!client && typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (typeof CONST !== "undefined") constants = CONST; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.kdTVlpGms || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   constants = constants || globalThis.CONST;
-  // Minibia obfuscates its client global name between builds. JSUSspbkP is
-  // assigned by the current game boot script; the others cover older builds.
+  // Minibia changes its obfuscated client global between builds. Resolve it
+  // from the boot script currently loaded in this tab instead of relying only
+  // on a manually maintained list of global names.
+  if (!client && Date.now() - (globalThis.__enemyEyeClientLookupAt || 0) >= 30000) {
+    const bootScript = [...performance.getEntriesByType("resource")].reverse().find(entry => /\\/src\\/core\\/index\\.js(?:[?#]|$)/.test(entry.name));
+    if (bootScript) {
+      globalThis.__enemyEyeClientLookupAt = Date.now();
+      try {
+        const response = await fetch(bootScript.name, { cache: "force-cache", signal: AbortSignal.timeout(3000) });
+        if (response.ok) {
+          const source = await response.text();
+          const match = source.match(/function\\s+[A-Za-z_$][\\w$]*\\s*\\(\\s*\\)\\s*\\{[^}]*?([A-Za-z_$][\\w$]*)\\s*=\\s*new\\s+[A-Za-z_$][\\w$]*\\s*\\(/);
+          if (match) {
+            globalThis.__enemyEyeClientGlobalName = match[1];
+            try { client = globalThis[match[1]]; } catch (_) {}
+            if (!client) { try { client = eval(match[1]); } catch (_) {} }
+          }
+        }
+      } catch (_) {}
+    }
+  }
+  if (!client && globalThis.__enemyEyeClientGlobalName) {
+    try { client = globalThis[globalThis.__enemyEyeClientGlobalName]; } catch (_) {}
+    if (!client) { try { client = eval(globalThis.__enemyEyeClientGlobalName); } catch (_) {} }
+  }
   if (!client) {
     try {
       for (const key of Object.getOwnPropertyNames(globalThis)) {
@@ -171,6 +195,7 @@ const EXTRACT_SNAPSHOT = `(() => {
   else if (shouldSearch) hookState = !managerFound ? "network-manager-not-found" : !packetHandlerFound ? "packet-handler-not-found" : "message-handler-not-found";
   globalThis.__enemyEyePrivateHookState = hookState;
   const hookDiagnostic = !globalThis.__enemyEyePrivateHookInstalled ? Object.getOwnPropertyNames(client || {}).filter(key => /network|socket|connection|packet|message|channel|server/i.test(key)).slice(0,20).join(",") : "";
+  if (client) globalThis.__enemyEyeClientRef = client;
   const privateMessages=queue.splice(0,20);
   const serverMessages=serverQueue.splice(0,40);
   if(!client)return{state:"waiting",playerName:"",players:[],privateMessages,privateMessageHookState:"client-not-found",diagnostic:"client global not found"};
@@ -780,11 +805,12 @@ async function getSnapshot(target) {
 
 const GAME_CLIENT_JS = `(() => {
   let client;
-  try { if (typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
+  try { if (typeof kdTVlpGms !== "undefined") client = kdTVlpGms; } catch (_) {}
+  try { if (!client && typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
   try { if (!client && typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.__enemyEyeClientRef || globalThis.kdTVlpGms || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   if (!client) {
     try {
       for (const key of Object.getOwnPropertyNames(globalThis)) {
@@ -968,7 +994,7 @@ async function run() {
   await ensureChrome(config);
   await ensureMinibiaTabs(config);
 
-  console.log("Enemy Eye build: 2026-12-17-hourly-discord-summary-v1");
+  console.log("Enemy Eye build: 2026-12-17-dynamic-client-global-v1");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
