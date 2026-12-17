@@ -343,6 +343,8 @@ function readConfig() {
   config.massEnemyAlertWindowSeconds = Math.max(10, Number(config.massEnemyAlertWindowSeconds) || 60);
   config.massEnemyAlertCooldownMinutes = Math.max(1, Number(config.massEnemyAlertCooldownMinutes) || 15);
   config.alarmRequestTimeoutMinutes = Math.max(1, Number(config.alarmRequestTimeoutMinutes) || 60);
+  config.hourlyStatusSummaryEnabled = config.hourlyStatusSummaryEnabled !== false;
+  config.hourlyStatusSummaryIntervalMinutes = Math.max(1, Number(config.hourlyStatusSummaryIntervalMinutes) || 60);
   config.locationLabel = "Kazo North Bless";
   config.playerName = "";
   config.enemyGuilds = config.enemyGuilds && typeof config.enemyGuilds === "object" && !Array.isArray(config.enemyGuilds)
@@ -883,6 +885,31 @@ function statusMessages(config,snapshots){
   return lines;
 }
 
+function hourlyStatusEmbed(config, snapshots) {
+  const online = new Map(snapshots.filter(s => s.state === "ready" && s.playerName).map(s => [normalize(s.playerName), s.playerName]));
+  const assigned = config.monitors.filter(monitor => monitor.playerName);
+  const onlineAssigned = assigned.filter(monitor => online.has(normalize(monitor.playerName))).length;
+  const readyCharacters = [...new Set(snapshots.filter(s => s.state === "ready" && s.playerName).map(s => normalize(s.playerName)))];
+  const readySnapshots = snapshots.filter(s => s.state === "ready" && s.playerName);
+  const hooksInstalled = readySnapshots.filter(s => s.privateMessageHookState === "installed").length;
+  const locationLines = config.monitors.map(monitor => {
+    const location = String(monitor.locationLabel || "Location");
+    if (!monitor.playerName) return `⚪ **${location}** — no character assigned`;
+    if (online.has(normalize(monitor.playerName))) return `🟢 **${location}** — ${monitor.playerName} online`;
+    return `🔴 **${location}** — ${monitor.playerName} offline`;
+  });
+  const description = [
+    "**Enemy Eye:** Running",
+    `**Game characters detected:** ${readyCharacters.length}`,
+    `**Assigned locations online:** ${onlineAssigned}/${assigned.length}`,
+    `**Private message hooks:** ${hooksInstalled}/${readySnapshots.length} installed`,
+    "",
+    ...(locationLines.length ? locationLines : ["No monitoring locations configured."])
+  ].join("\n").slice(0, 4000);
+  const color = assigned.length > 0 && onlineAssigned === 0 ? 0xed4245 : onlineAssigned < assigned.length ? 0xf1c40f : 0x57f287;
+  return { title: "⏱️ Enemy Eye — hourly status", description, color, footer: { text: "Minibia Enemy Eye" }, timestamp: new Date().toISOString() };
+}
+
 function isMinibiaTarget(target) {
   if (!target || target.type !== "page" || !target.webSocketDebuggerUrl) return false;
   try {
@@ -941,7 +968,7 @@ async function run() {
   await ensureChrome(config);
   await ensureMinibiaTabs(config);
 
-  console.log("Enemy Eye build: 2026-12-17-start-12-tabs-v1");
+  console.log("Enemy Eye build: 2026-12-17-hourly-discord-summary-v1");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
@@ -953,6 +980,7 @@ async function run() {
   console.log("Press Ctrl+C to stop the monitor. Chrome will stay open.");
 
   const startedAt = Date.now();
+  let lastDiscordSummaryAt = startedAt;
   const presence = new Map();
   const massEnemySightings = new Map();
   const lastMassAlertAt = new Map();
@@ -1159,6 +1187,19 @@ async function run() {
       }
 
       const now = Date.now();
+      if (config.hourlyStatusSummaryEnabled && now - lastDiscordSummaryAt >= config.hourlyStatusSummaryIntervalMinutes * 60 * 1000) {
+        lastDiscordSummaryAt = now;
+        if (validWebhook(config.discordWebhookUrl)) {
+          try {
+            await postDiscordContent(config, "Hourly Enemy Eye monitoring status", false, hourlyStatusEmbed(config, snapshots));
+            console.log(`[${formatTime()}] Hourly Discord status summary sent.`);
+          } catch (error) {
+            console.error(`[${formatTime()}] Hourly Discord status summary failed: ${error.message}`);
+          }
+        } else {
+          console.log(`[${formatTime()}] Hourly Discord status summary skipped: webhook is not configured.`);
+        }
+      }
       for(const [alarmKey,request] of alarmRequests){
         if(now>=request.expiresAt){alarmRequests.delete(alarmKey);console.log("["+formatTime()+"] Alarm expired for "+request.sender+" at "+request.locationLabel+".");continue;}
         for(const [enemyKey,lastSeenAt] of request.seenEnemies){if(now-lastSeenAt>PRESENCE_TTL_MS)request.seenEnemies.delete(enemyKey);}
