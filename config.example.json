@@ -16,6 +16,8 @@
   "massEnemyAlertWindowSeconds": 60,
   "massEnemyAlertCooldownMinutes": 15,
   "alarmRequestTimeoutMinutes": 60,
+  "hourlyStatusSummaryEnabled": true,
+  "hourlyStatusSummaryIntervalMinutes": 60,
   "gameUrl": "https://minibia.com/play/",
   "loginWaitMinutes": 240
 }
