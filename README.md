@@ -34,6 +34,7 @@ Pliki `config.json`, `monitors.json`, `discord.json` i `enemy-list.json` są lok
 - Uprawniony członek `statusGuilds` może napisać prywatnie `Alarm <lokalizacja>`. Alarm działa godzinę, potwierdza ustawienie i wysyła prywatne `Watch Out!` po wykryciu członka enemy guild w tym miejscu. `Alarm Off` wyłącza alarmy tego nadawcy.
 - Opcjonalny sygnał ruchu co najmniej co 5 minut można włączyć w `config.json`.
 - Alert masowego ruchu gildii enemy wysyła `@everyone`, gdy co najmniej 5 unikalnych członków gildii pojawi się w tej samej lokalizacji w ciągu 60 sekund. Próg, okno i 15-minutowy cooldown można zmienić w `config.json`.
+- Co godzinę Discord otrzymuje podsumowanie działania: wykryte postacie, stan hooków wiadomości prywatnych oraz każdą lokalizację ze statusem online, offline lub bez przypisanej postaci. Funkcję i odstęp można ustawić w `config.json` przez `hourlyStatusSummaryEnabled` i `hourlyStatusSummaryIntervalMinutes`.
 - Lokalna beta wysyła pojedyncze i zbiorcze alerty Discorda jako angielskie embed cards. Alerty pokazują gracza, gildię i lokalizację, bez ujawniania postaci monitorującej. Okresowe podsumowania zostały wyłączone.
 - Pełne logi konsoli są dopisywane po każdym uruchomieniu do `enemy-eye.log` obok programu. Plik jest lokalny i nie trafia do repozytorium.
 
