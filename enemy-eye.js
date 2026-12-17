@@ -61,14 +61,14 @@ const EXTRACT_SNAPSHOT = `(async () => {
   // from the boot script currently loaded in this tab instead of relying only
   // on a manually maintained list of global names.
   if (!client && Date.now() - (globalThis.__enemyEyeClientLookupAt || 0) >= 30000) {
-    const bootScript = [...performance.getEntriesByType("resource")].reverse().find(entry => /\/src\/core\/index\.js(?:[?#]|$)/.test(entry.name));
+    const bootScript = [...performance.getEntriesByType("resource")].reverse().find(entry => /\\/src\\/core\\/index\\.js(?:[?#]|$)/.test(entry.name));
     if (bootScript) {
       globalThis.__enemyEyeClientLookupAt = Date.now();
       try {
         const response = await fetch(bootScript.name, { cache: "force-cache", signal: AbortSignal.timeout(3000) });
         if (response.ok) {
           const source = await response.text();
-          const match = source.match(/function\s+[A-Za-z_$][\w$]*\s*\(\s*\)\s*\{[^}]*?([A-Za-z_$][\w$]*)\s*=\s*new\s+[A-Za-z_$][\w$]*\s*\(/);
+          const match = source.match(/function\\s+[A-Za-z_$][\\w$]*\\s*\\(\\s*\\)\\s*\\{[^}]*?([A-Za-z_$][\\w$]*)\\s*=\\s*new\\s+[A-Za-z_$][\\w$]*\\s*\\(/);
           if (match) {
             globalThis.__enemyEyeClientGlobalName = match[1];
             try { client = globalThis[match[1]]; } catch (_) {}
@@ -994,7 +994,7 @@ async function run() {
   await ensureChrome(config);
   await ensureMinibiaTabs(config);
 
-  console.log("Enemy Eye build: 2026-12-17-dynamic-client-global-v1");
+  console.log("Enemy Eye build: 2026-12-17-dynamic-client-global-v2");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
