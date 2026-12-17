@@ -2,6 +2,7 @@
   "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "profilePath": "%LOCALAPPDATA%\\EnemyEye\\ChromeProfile-Genesis",
   "debugPort": 9335,
+  "startupGameTabs": 12,
   "lowRamMode": true,
   "keepGameDrawingInBackground": true,
   "backgroundTabsAtFullSpeed": true,
