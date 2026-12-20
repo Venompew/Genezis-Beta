@@ -346,6 +346,11 @@ function ensureLocalFiles() {
 
 function readConfig() {
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
+  if (Number(config.startupGameTabs) === 12 && config.startupGameTabsDefaultMigrated !== true) {
+    config.startupGameTabs = 4;
+    config.startupGameTabsDefaultMigrated = true;
+    try { fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2) + "\n", "utf8"); } catch (_) {}
+  }
   const enemyList = readJson(ENEMY_LIST_PATH, {});
   const roster = readJson(GUILD_MEMBERS_PATH, {});
   const discord = readJson(DISCORD_PATH, {});
@@ -994,7 +999,7 @@ async function run() {
   await ensureChrome(config);
   await ensureMinibiaTabs(config);
 
-  console.log("Enemy Eye build: 2026-12-20-four-startup-tabs-v1");
+  console.log("Enemy Eye build: 2026-12-20-four-startup-tabs-v2");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
