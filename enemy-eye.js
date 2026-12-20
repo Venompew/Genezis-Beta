@@ -353,7 +353,7 @@ function readConfig() {
   config.chromePath = path.resolve(expandEnvironment(config.chromePath));
   config.profilePath = path.resolve(expandEnvironment(config.profilePath));
   config.debugPort = Number(config.debugPort) || 9334;
-  config.startupGameTabs = Math.max(1, Math.min(20, Number(config.startupGameTabs) || 12));
+  config.startupGameTabs = Math.max(1, Math.min(20, Number(config.startupGameTabs) || 4));
   config.loginWaitMinutes = Math.max(1, Number(config.loginWaitMinutes) || 240);
   config.lowRamMode = config.lowRamMode !== false;
   config.keepGameDrawingInBackground = config.keepGameDrawingInBackground !== false;
@@ -994,7 +994,7 @@ async function run() {
   await ensureChrome(config);
   await ensureMinibiaTabs(config);
 
-  console.log("Enemy Eye build: 2026-12-20-dynamic-client-global-v3");
+  console.log("Enemy Eye build: 2026-12-20-four-startup-tabs-v1");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
