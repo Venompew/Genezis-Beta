@@ -49,14 +49,15 @@ const PRESENCE_TTL_MS = 15000;
 
 const EXTRACT_SNAPSHOT = `(async () => {
   let client; let constants;
-  try { if (typeof RQhONpSCpA !== "undefined") client = RQhONpSCpA; } catch (_) {}
+  try { if (typeof vIDEpOgqui !== "undefined") client = vIDEpOgqui; } catch (_) {}
+  try { if (!client && typeof RQhONpSCpA !== "undefined") client = RQhONpSCpA; } catch (_) {}
   try { if (!client && typeof kdTVlpGms !== "undefined") client = kdTVlpGms; } catch (_) {}
   try { if (!client && typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
   try { if (!client && typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (typeof CONST !== "undefined") constants = CONST; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.RQhONpSCpA || globalThis.kdTVlpGms || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.vIDEpOgqui || globalThis.RQhONpSCpA || globalThis.kdTVlpGms || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   constants = constants || globalThis.CONST;
   // Minibia changes its obfuscated client global between builds. Resolve it
   // from the boot script currently loaded in this tab instead of relying only
@@ -811,13 +812,14 @@ async function getSnapshot(target) {
 
 const GAME_CLIENT_JS = `(() => {
   let client;
-  try { if (typeof RQhONpSCpA !== "undefined") client = RQhONpSCpA; } catch (_) {}
+  try { if (typeof vIDEpOgqui !== "undefined") client = vIDEpOgqui; } catch (_) {}
+  try { if (!client && typeof RQhONpSCpA !== "undefined") client = RQhONpSCpA; } catch (_) {}
   try { if (!client && typeof kdTVlpGms !== "undefined") client = kdTVlpGms; } catch (_) {}
   try { if (!client && typeof JSUSspbkP !== "undefined") client = JSUSspbkP; } catch (_) {}
   try { if (!client && typeof ZwRBLGaPEU !== "undefined") client = ZwRBLGaPEU; } catch (_) {}
   try { if (!client && typeof TOWGeaQbX !== "undefined") client = TOWGeaQbX; } catch (_) {}
   try { if (!client && typeof HdgOflWLmsR !== "undefined") client = HdgOflWLmsR; } catch (_) {}
-  client = client || globalThis.__enemyEyeClientRef || globalThis.RQhONpSCpA || globalThis.kdTVlpGms || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
+  client = client || globalThis.__enemyEyeClientRef || globalThis.vIDEpOgqui || globalThis.RQhONpSCpA || globalThis.kdTVlpGms || globalThis.JSUSspbkP || globalThis.ZwRBLGaPEU || globalThis.TOWGeaQbX || globalThis.HdgOflWLmsR;
   if (!client) {
     try {
       for (const key of Object.getOwnPropertyNames(globalThis)) {
@@ -1001,7 +1003,7 @@ async function run() {
   await ensureChrome(config);
   await ensureMinibiaTabs(config);
 
-  console.log("Enemy Eye build: 2026-12-21-minibia-client-global-v4");
+  console.log("Enemy Eye build: 2026-12-22-minibia-client-global-v5");
   console.log("Logs: enemy-eye.log · Discord alerts use English embeds.");
   console.log(config.manaF3Enabled ? `Mana F3 enabled: below ${config.manaF3Threshold}; repeat every ${config.manaF3CooldownSeconds}s while low.` : "Mana F3 disabled.");
   console.log("Log into Minibia in the Enemy Eye Chrome window. Monitoring starts when the game character is loaded.");
